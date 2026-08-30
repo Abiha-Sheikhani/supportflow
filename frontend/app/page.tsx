@@ -1,0 +1,14 @@
+'use client';
+import Link from 'next/link';
+import { ArrowRight, Bot, MessageSquare, ShieldCheck, Zap } from 'lucide-react';
+import { useAuth } from '@/components/AuthProvider';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+
+export default function Home(){
+  const { user, loading } = useAuth();
+  const router = useRouter();
+  useEffect(()=>{ if(!loading && user) router.replace(user.role==='customer'?'/customer':user.role==='admin'?'/admin':'/agent'); },[loading,user,router]);
+  if(loading||user) return <div className="loading">Loading SupportFlow…</div>;
+  return <main className="main" style={{maxWidth:1280}}><section className="hero"><div className="heroGrid"><div className="heroPanel"><span className="kicker"><Bot size={14}/> AI-assisted support operations</span><h1>Resolve customer issues faster, with humans in control.</h1><p>SupportFlow brings ticket intake, AI triage, agent collaboration and realtime customer communication into one focused workspace.</p><div className="heroActions"><Link href="/register" className="btn primary">Create customer account <ArrowRight size={16}/></Link><Link href="/login" className="btn" style={{background:'rgba(255,255,255,.12)',color:'#fff',borderColor:'rgba(255,255,255,.22)'}}>Sign in</Link></div></div><div className="card" style={{display:'grid',alignContent:'center',gap:12}}><div className="eyebrow">Built for support teams</div><h2 style={{fontFamily:'Space Grotesk',fontSize:30,margin:0,letterSpacing:'-.04em'}}>From incoming ticket to verified resolution.</h2><div className="list"><div className="card soft"><div className="split"><strong><Zap size={17}/> AI triage</strong><span className="pill status">Live</span></div><p className="mini">Category, priority and summary with human review.</p></div><div className="card soft"><div className="split"><strong><MessageSquare size={17}/> Realtime collaboration</strong><span className="pill low">Live</span></div><p className="mini">Messages and status updates sync without refresh.</p></div><div className="card soft"><div className="split"><strong><ShieldCheck size={17}/> Secure access</strong><span className="pill low">Live</span></div><p className="mini">Role-based access keeps customer and agent data scoped.</p></div></div></div></div><div className="featureGrid"><div className="card feature"><Bot size={20} color="var(--brand2)"/><h3>Human-in-the-loop AI</h3><p>AI suggests. Your support team decides.</p></div><div className="card feature"><MessageSquare size={20} color="var(--brand2)"/><h3>Persistent conversations</h3><p>Every reply and status remains available in ticket history.</p></div><div className="card feature"><ShieldCheck size={20} color="var(--brand2)"/><h3>Production-minded controls</h3><p>Protected routes, validation, rate limits and backend-only AI secrets.</p></div></div></section></main>
+}

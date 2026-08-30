@@ -1,0 +1,23 @@
+{
+  "info": {
+    "name": "SupportFlow API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key":"baseUrl","value":"http://localhost:4000/api"},
+    {"key":"ticketId","value":""}
+  ],
+  "item": [
+    {"name":"Health","request":{"method":"GET","url":"{{baseUrl}}/../health"}},
+    {"name":"Register customer","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"Test Customer\",\"email\":\"customer@example.com\",\"password\":\"StrongPass123!\"}"},"url":"{{baseUrl}}/auth/register"}},
+    {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"customer@example.com\",\"password\":\"StrongPass123!\"}"},"url":"{{baseUrl}}/auth/login"}},
+    {"name":"Current user","request":{"method":"GET","url":"{{baseUrl}}/auth/me"}},
+    {"name":"Create ticket","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"subject\":\"Charged twice for my order\",\"description\":\"I was charged twice for the same order and need one payment refunded.\"}"},"url":"{{baseUrl}}/tickets"}},
+    {"name":"List tickets","request":{"method":"GET","url":"{{baseUrl}}/tickets"}},
+    {"name":"Ticket detail","request":{"method":"GET","url":"{{baseUrl}}/tickets/{{ticketId}}"}},
+    {"name":"AI triage","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"category\":\"Billing\"}"},"url":"{{baseUrl}}/tickets/{{ticketId}}/triage"}},
+    {"name":"Send message","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"content\":\"We are reviewing this for you.\"}"},"url":"{{baseUrl}}/tickets/{{ticketId}}/messages"}},
+    {"name":"Resolve","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"resolutionNote\":\"Duplicate payment confirmed and refund initiated.\"}"},"url":"{{baseUrl}}/tickets/{{ticketId}}/resolve"}},
+    {"name":"Stats","request":{"method":"GET","url":"{{baseUrl}}/tickets/stats"}}
+  ]
+}

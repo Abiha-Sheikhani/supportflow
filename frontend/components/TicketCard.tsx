@@ -1,0 +1,3 @@
+'use client';
+import Link from 'next/link'; import type { Ticket } from '@/types'; import { PriorityPill, StatusPill } from './StatusPill';
+export default function TicketCard({ticket}:{ticket:Ticket}){return <Link className="card" href={`/tickets/${ticket._id}`}><div className="split"><strong>{ticket.ticketNumber}</strong><PriorityPill value={ticket.priority}/></div><h3 style={{margin:'12px 0 6px'}}>{ticket.subject}</h3><div className="split"><span className="muted">{ticket.category||'Uncategorized'}</span><StatusPill value={ticket.status}/></div><p className="muted" style={{fontSize:13,marginBottom:0}}>Updated {new Date(ticket.updatedAt).toLocaleString()}</p></Link>}
