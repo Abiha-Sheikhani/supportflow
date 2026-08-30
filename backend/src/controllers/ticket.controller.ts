@@ -30,9 +30,9 @@ const messageSchema = z.object({ content: z.string().trim().min(1).max(5000) });
 const resolveSchema = z.object({ resolutionNote: z.string().trim().min(5).max(3000) });
 
 function oid(id: string) { return new mongoose.Types.ObjectId(id); }
-
-async function getTicketForUser(ticketId: string, req: AuthenticatedRequest) {
-  if (!mongoose.isValidObjectId(ticketId)) throw new AppError(400, 'Invalid ticket id', 'INVALID_ID');
+async function getTicketForUser(rawTicketId: string | string[], req: AuthenticatedRequest) {
+  const ticketId = Array.isArray(rawTicketId) ? rawTicketId[0] : rawTicketId;
+  if (!ticketId || !mongoose.isValidObjectId(ticketId)) throw new AppError(400, 'Invalid ticket id', 'INVALID_ID');
   const ticket = await Ticket.findById(ticketId);
   if (!ticket) throw new AppError(404, 'Ticket not found', 'TICKET_NOT_FOUND');
   const user = req.user!;
