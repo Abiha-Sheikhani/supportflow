@@ -28,13 +28,14 @@ ${input.subject}
 Description:
 ${input.description}`;
 
-  const interaction = await ai.interactions.create({
+  const response = await ai.models.generateContent({
     model: env.GEMINI_MODEL,
-    input: prompt,
-    response_format: {
-      type: 'text',
-      mime_type: 'application/json',
-      schema: {
+    contents: prompt,
+    config: {
+      temperature: 0.1,
+      maxOutputTokens: 300,
+      responseMimeType: 'application/json',
+      responseSchema: {
         type: 'object',
         properties: {
           category: { type: 'string', enum: [...categories] },
@@ -44,15 +45,9 @@ ${input.description}`;
         required: ['category', 'priority', 'summary'],
       },
     },
-    generation_config: {
-      temperature: 0.1,
-      thinking_level: 'low',
-      max_output_tokens: 300,
-    },
-    store: false,
   });
 
-  const raw = interaction.output_text?.trim();
+  const raw = response.text?.trim();
   if (!raw) throw new Error('AI returned an empty response');
   let parsed: unknown;
   try {
